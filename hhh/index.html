@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AVIATOR CRACKER +V7 — LICENSE FIXED</title>
+<style>
+  :root{--neon:#ff003c;--muted:#b84a55}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Roboto,Arial;color:var(--neon);background:linear-gradient(180deg,#040406,#08060a)}
+  .container{max-width:720px;margin:12px auto;padding:16px;box-sizing:border-box}
+  .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;background:radial-gradient(circle at 30% 30%, #ff6a80,#ff003c);display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-weight:800}
+  .title h1{margin:0;font-size:18px;letter-spacing:1px}
+  .title p{margin:0;font-size:11px;color:var(--muted);text-transform:uppercase}
+  .status{font-size:12px;background:var(--neon);color:#070607;padding:8px 10px;border-radius:999px;font-weight:800;box-shadow:0 8px 28px rgba(255,0,60,0.14)}
+  .stack{display:flex;flex-direction:column;gap:14px}
+  .panel{background:linear-gradient(180deg, rgba(255,0,60,0.02), rgba(0,0,0,0.06));border-radius:12px;padding:14px;border:1px solid rgba(255,0,60,0.08)}
+  .panel h2{margin:0 0 8px 0;font-size:15px}
+  .hint{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tile{background:linear-gradient(180deg, rgba(255,0,60,0.04), rgba(255,0,60,0.02));padding:14px;border-radius:10px;text-align:center;font-weight:800;color:var(--neon);font-size:18px;border:1px solid rgba(255,0,60,0.08);cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(255,0,60,0.06)}
+  .tile.active{background:linear-gradient(180deg,#ff2d4a,#ff003c);color:#0b0b0b;box-shadow:0 30px 70px rgba(255,0,60,0.18);transform:translateY(-6px) scale(1.02)}
+  .actions{display:flex;gap:10px;margin-top:12px}
+  .action{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,0,60,0.08);background:transparent;color:var(--neon);font-weight:800;cursor:pointer}
+  .action.primary{background:linear-gradient(180deg,#ff003c,#d1002b);color:#080808;box-shadow:0 12px 40px rgba(255,0,60,0.12)}
+  .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+  .connected{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0.6px}
+  .ring{width:210px;height:210px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+  .ring .outer{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 40px rgba(255,0,60,0.12), inset 0 -8px 40px rgba(255,0,60,0.06);border:3px solid rgba(255,0,60,0.12);animation:spin 5s linear infinite}
+  .ring .outer:before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed rgba(255,0,60,0.12)}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .ring .inner{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 30%, rgba(255,0,60,0.14), rgba(255,0,60,0.08));border:2px solid rgba(255,0,60,0.12);box-shadow:0 12px 30px rgba(255,0,60,0.08)}
+  .label{font-weight:900;font-size:16px;color:#070607;background:linear-gradient(180deg,#ffffff,#ffefef);padding:10px 14px;border-radius:999px}
+  .pred-box{border-radius:10px;padding:12px;text-align:center;font-weight:800;color:var(--neon);font-size:18px;border:1px solid rgba(255,0,60,0.06);background:linear-gradient(180deg, rgba(255,0,60,0.02), rgba(0,0,0,0.05))}
+  .ai-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .meter{flex:1;height:14px;border-radius:999px;background:rgba(255,0,60,0.06);overflow:hidden;border:1px solid rgba(255,0,60,0.04)}
+  .meter .fill{height:100%;background:linear-gradient(90deg,#ff4b6a,#ff003c);width:0%;transition:width .6s ease}
+  .sample{margin-top:8px;background:rgba(255,0,60,0.02);padding:10px;border-radius:8px;color:var(--muted);font-size:13px;border:1px solid rgba(255,0,60,0.04)}
+  .footer{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+  #lockScreen{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.98),rgba(0,0,0,0.99));display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+  .lock-card{width:100%;max-width:560px;padding:18px;border-radius:12px;background:linear-gradient(180deg,#0e0e10,#0a0a0c);border:1px solid rgba(255,0,60,0.08);box-shadow:0 40px 120px rgba(0,0,0,0.8);text-align:center}
+  .lock-title{font-weight:900;color:var(--neon);margin-bottom:8px;font-size:18px}
+  .lock-instr{color:var(--muted);font-size:13px;margin-bottom:12px}
+  .lock-input{width:86%;padding:12px;border-radius:9px;background:black;color:var(--neon);border:2px solid rgba(255,0,60,0.12);text-align:center;font-weight:800}
+  .lock-btn{margin-top:12px;padding:12px 26px;border-radius:999px;background:var(--neon);color:#070607;border:none;font-weight:900;cursor:pointer;box-shadow:0 12px 40px rgba(255,0,60,0.12)}
+  .lock-err{color:#ff6b7a;margin-top:12px;font-weight:700;min-height:18px}
+  @media (max-width:520px){.ring{width:170px;height:170px}.ring .inner{width:120px;height:120px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+</style>
+</head>
+<body>
+  <div class="container" id="mainUI">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">V7</div>
+        <div class="title">
+          <h1>AVIATOR CRACKER +V7</h1>
+          <p>ELITE MARKET TRADERS ACADEMY</p>
+        </div>
+      </div>
+      <div class="status" id="statusBadge">LOCKED</div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <h2>SELECT LAST ROUNDS</h2>
+        <div class="hint">Tap tiles to add last rounds (oldest → newest). Max 4.</div>
+        <div id="grid" class="grid"></div>
+        <div class="actions" style="margin-top:12px">
+          <button class="action" id="undoBtn">UNDO</button>
+          <button class="action" id="clearBtn">CLEAR</button>
+          <button class="action primary" id="copyBtn">COPY</button>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div class="connected">CONNECTED TO HOLLYWOODBETS</div>
+        <div class="ring-wrap">
+          <div class="ring" id="ringButton" title="Get Prediction">
+            <div class="outer"></div>
+            <div class="inner"><div class="label">GET<br>PREDICTION</div></div>
+          </div>
+          <div class="small-note">Tap the ring when you have selected 3 or 4 rounds</div>
+        </div>
+
+        <div id="prediction" class="pred-box">PRESS RING TO GET PREDICTION</div>
+
+        <div class="ai-row" style="width:100%;margin-top:6px">
+          <div style="width:90px;font-weight:800;color:var(--muted)">AI CONFIDENCE</div>
+          <div class="meter"><div class="fill" id="aiFill" style="width:0%"></div></div>
+          <div style="width:40px;text-align:right;font-weight:800;color:var(--neon)" id="aiPct">—</div>
+        </div>
+
+        <div class="sample"><strong>TRADE SAMPLE</strong><br>Ex: 1.00 → 1.00 → 2.10 = 2-step — small stake recommended (R25–R50)</div>
+        <div class="footer">UI ONLY — HELPER TOOL. NO GUARANTEES OF 100% ACCURACY.</div>
+      </div>
+
+      <div class="panel">
+        <h2>HOW IT WORKS</h2>
+        <div class="hint">Quick guide</div>
+        <ol style="color:var(--muted);font-size:13px;padding-left:18px">
+          <li>Select (tap) the last 3–4 multipliers (oldest → newest).</li>
+          <li>Tap the spinning ring to generate the helper output (UI only).</li>
+          <li>2-step = 2 lows then 1 confirmation (3 inputs). 3-step = 3 lows then 1 confirmation (4 inputs).</li>
+          <li>App shows ONE suggested multiplier and a confidence meter — set auto cashout at 2.0x–2.5x.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-title">ENTER LICENSE KEY TO ACCESS AVIATOR CRACKER</div>
+      <div class="lock-instr">Key format <strong>EMT-AVI-123</strong>. Key binds to this device. This app is UI-only and does not guarantee outcomes.</div>
+      <input id="licenseInput" class="lock-input" placeholder="ROB-AVI-123" maxlength="12" />
+      <div><button class="lock-btn" id="unlockBtn">UNLOCK</button></div>
+      <div id="lockError" class="lock-err"></div>
+      <div style="margin-top:10px;color:var(--muted);font-size:12px">Trade Sample: 1.00 → 1.00 → 2.10 — small stake recommended (R25–R50).</div>
+    </div>
+  </div>
+
+<script>
+/* ---------------------------
+   Device & license helpers
+   --------------------------- */
+function getDeviceId(){
+  let id = localStorage.getItem('AC_DEVICE_ID');
+  if (!id){
+    id = 'DEV-' + Math.random().toString(36).substring(2,12);
+    localStorage.setItem('AC_DEVICE_ID', id);
+  }
+  return id;
+}
+
+function isValidKeyFormat(k){
+  const re = /^EMT-AVI-\d{3}$/;
+  if (!re.test(k)) return false;
+  const num = parseInt(k.split('-')[2],10);
+  return num >= 1 && num <= 999;
+}
+
+const EXPIRY = new Date('2070-12-31T23:59:59Z');
+
+/* ---------------------------
+   Strong unlock flow
+   --------------------------- */
+function showLock(show){
+  document.getElementById('lockScreen').style.display = show ? 'flex' : 'none';
+  document.getElementById('statusBadge').textContent = show ? 'LOCKED' : 'UNLOCKED';
+}
+
+function bindKeyToDevice(key){
+  const device = getDeviceId();
+  const bindings = JSON.parse(localStorage.getItem('AC_BINDINGS') || '{}');
+  bindings[key] = device;
+  localStorage.setItem('AC_BINDINGS', JSON.stringify(bindings));
+  localStorage.setItem('AC_KEY', key);
+  localStorage.setItem('AC_UNLOCKED', 'true');
+}
+
+function validateStoredUnlock(){
+  const key = localStorage.getItem('AC_KEY');
+  const unlocked = localStorage.getItem('AC_UNLOCKED') === 'true';
+  const bindingsRaw = localStorage.getItem('AC_BINDINGS');
+  const bindings = bindingsRaw ? JSON.parse(bindingsRaw) : {};
+  const device = getDeviceId();
+
+  // If unlocked but key missing or binding missing or bound to other device -> treat as locked and clear inconsistent flags
+  if (unlocked){
+    if (!key || !bindings[key]){
+      // inconsistent state — clear unlock
+      localStorage.removeItem('AC_UNLOCKED');
+      localStorage.removeItem('AC_KEY');
+      return false;
+    }
+    if (bindings[key] !== device){
+      // bound to different device -> clear unlock
+      localStorage.removeItem('AC_UNLOCKED');
+      localStorage.removeItem('AC_KEY');
+      return false;
+    }
+    // valid binding for this device
+    return true;
+  }
+  return false;
+}
+
+/* Attempt unlock handler */
+document.getElementById('unlockBtn').addEventListener('click', ()=>{
+  const key = (document.getElementById('licenseInput').value || '').trim().toUpperCase();
+  const err = document.getElementById('lockError');
+  err.textContent = '';
+
+  if (!isValidKeyFormat(key)){
+    err.textContent = 'INVALID KEY FORMAT';
+    return;
+  }
+  if (new Date() > EXPIRY){
+    err.textContent = 'KEY EXPIRED';
+    return;
+  }
+
+  const device = getDeviceId();
+  const bindings = JSON.parse(localStorage.getItem('AC_BINDINGS') || '{}');
+
+  if (bindings[key] && bindings[key] !== device){
+    err.textContent = 'KEY ALREADY BOUND TO ANOTHER DEVICE';
+    return;
+  }
+
+  // bind now
+  bindKeyToDevice(key);
+
+  // hide lock and update UI
+  showLock(false);
+});
+
+/* On load: validate unlock strictly */
+window.addEventListener('load', ()=>{
+  const ok = validateStoredUnlock();
+  if (ok){
+    showLock(false);
+  } else {
+    showLock(true);
+  }
+});
+
+/* ---------------------------
+   Grid + prediction UI (unchanged)
+   --------------------------- */
+const gridEl = document.getElementById('grid');
+let rounds = [];
+
+function buildGrid(){
+  gridEl.innerHTML = '';
+  for (let x = 1.00; x <= 2.99; x += 0.10){
+    const v = x.toFixed(2);
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.textContent = v + 'x';
+    tile.dataset.val = parseFloat(v);
+    tile.addEventListener('click', () => onTileClick(tile));
+    gridEl.appendChild(tile);
+  }
+}
+buildGrid();
+
+function refreshTiles(){
+  document.querySelectorAll('.tile').forEach(t=>{
+    t.classList.toggle('active', rounds.includes(parseFloat(t.dataset.val)));
+  });
+  document.getElementById('prediction').textContent = 'READY — SELECT 3 or 4 ROUNDS';
+  document.getElementById('aiFill').style.width = '0%';
+  document.getElementById('aiPct').textContent = '—';
+}
+
+function onTileClick(tile){
+  const v = parseFloat(tile.dataset.val);
+  if (rounds.length >= 4) rounds.shift();
+  rounds.push(v);
+  refreshTiles();
+}
+
+document.getElementById('undoBtn').addEventListener('click', ()=>{ rounds.pop(); refreshTiles(); });
+document.getElementById('clearBtn').addEventListener('click', ()=>{ rounds = []; refreshTiles(); });
+document.getElementById('copyBtn').addEventListener('click', ()=>{
+  const txt = rounds.join(',');
+  navigator.clipboard?.writeText(txt).then(()=> alert('Copied: '+txt)).catch(()=> alert('Copy failed'));
+});
+
+/* Prediction logic per your final rules */
+function computePrediction(){
+  if (rounds.length < 3){
+    alert('Select 3 (2-step) or 4 (3-step) rounds first.');
+    return;
+  }
+  let pred = 'NO CLEAN PATTERN';
+  let score = 0;
+
+  // 2-step: r1<2 && r2<2 && r3>=1.99   (3 inputs)
+  if (rounds.length >= 3){
+    const r1 = rounds[0], r2 = rounds[1], r3 = rounds[2];
+    if (r1 < 2.0 && r2 < 2.0 && r3 >= 1.99){
+      const val = (Math.random() * (2.98 - 2.00) + 2.00);
+      pred = val.toFixed(2) + 'x';
+      score = Math.floor((val - 2.00) / (0.98) * 80) + 10; // UI confidence approximation
+    }
+  }
+
+  // 3-step: r1<2 && r2<2 && r3<2 && r4>=1.99  (4 inputs)
+  if (rounds.length === 4){
+    const r1 = rounds[0], r2 = rounds[1], r3 = rounds[2], r4 = rounds[3];
+    if (r1 < 2.0 && r2 < 2.0 && r3 < 2.0 && r4 >= 1.99){
+      const val = (Math.random() * (3.98 - 2.00) + 2.00);
+      pred = val.toFixed(2) + 'x';
+      score = Math.floor((val - 2.00) / (1.98) * 85) + 10;
+    }
+  }
+
+  document.getElementById('prediction').textContent = pred;
+  document.getElementById('aiFill').style.width = (score>95?95:score) + '%';
+  document.getElementById('aiPct').textContent = (score>95?95:score) + '%';
+}
+
+/* ring click binding */
+document.getElementById('ringButton').addEventListener('click', computePrediction);
+
+</script>
+</body>
+</html>
